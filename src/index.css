@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-midnight-deep: #111A32;
+  --color-midnight-blue: #202B4A;
+  --color-electric-violet: #9565E8;
+  --color-soft-lavender: #D8C8FA;
+  --color-turquoise: #38C9C3;
+  --color-cyan-blue: #62BDEB;
+  --color-soft-white: #F8F8FC;
+  --color-pale-lavender: #F0EDFA;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    background-color: #F8F8FC;
+    color: #111A32;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    line-height: 1.65;
+  }
+
+  html[dir="rtl"] body {
+    font-family: "IBM Plex Sans Arabic", "Manrope", ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.75;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4,
+  html[dir="rtl"] .font-display {
+    font-family: "IBM Plex Sans Arabic", "Manrope", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0 !important;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.mkh-midnight-hero {
+  background:
+    radial-gradient(60% 70% at 78% 22%, rgba(149, 101, 232, 0.28) 0%, rgba(149, 101, 232, 0) 68%),
+    radial-gradient(50% 60% at 62% 88%, rgba(56, 201, 195, 0.22) 0%, rgba(56, 201, 195, 0) 65%),
+    radial-gradient(45% 55% at 12% 20%, rgba(98, 189, 235, 0.14) 0%, rgba(98, 189, 235, 0) 65%),
+    linear-gradient(135deg, #111A32 0%, #202B4A 58%, #161F3B 100%);
+}
+
+.mkh-midnight-panel {
+  background:
+    radial-gradient(65% 75% at 88% 18%, rgba(149, 101, 232, 0.3) 0%, rgba(149, 101, 232, 0) 68%),
+    radial-gradient(55% 65% at 24% 92%, rgba(56, 201, 195, 0.2) 0%, rgba(56, 201, 195, 0) 68%),
+    linear-gradient(135deg, #111A32 0%, #202B4A 100%);
+}
+
+.mkh-editorial-card {
+  box-shadow: 0 2px 6px rgba(17, 26, 50, 0.04), 0 14px 32px -20px rgba(32, 43, 74, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
